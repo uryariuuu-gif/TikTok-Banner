@@ -336,6 +336,8 @@ var MEDIA_T=["_9j_4AAQSkZJRgABAQAAAQABAAD_2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHh
 function mediaUri(b,m){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return 'data:'+m+';base64,'+b}
 $$('.bl').forEach(function(e){e.src=mediaUri(MEDIA_W[e.dataset.b],'image/webp')});
 $$('#sw img').forEach(function(e){e.src=mediaUri(MEDIA_T[e.dataset.b],'image/jpeg')});
-</script>
+ </script>
+ <!-- 100% privacy-first analytics -->
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>
 </html>
