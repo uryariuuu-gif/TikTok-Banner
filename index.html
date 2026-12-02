@@ -75,7 +75,7 @@ h1{font-size:clamp(44px,7.4vw,96px);line-height:1;font-weight:800;letter-spacing
 .phone::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:22px;margin-left:-42px;background:#000;border-radius:20px;z-index:5}
 .ban{aspect-ratio:2/1;position:relative;overflow:hidden}
 .bl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 4s linear}.bl.on{opacity:1;transform:scale(1)}
-.av{background:#222;transform:translateZ(0);width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;border:3px solid #08080b;margin:-32px 0 0 16px;position:relative;z-index:2}
+.avw{position:relative;height:32px;z-index:3}.av{position:absolute;left:16px;top:-32px;width:64px;height:64px;border-radius:50%;border:3px solid #08080b;background:#222 center/cover no-repeat;box-sizing:border-box}
 .nm{margin:8px 16px 0;font-weight:800;font-size:17px}
 .st{display:flex;gap:18px;margin:6px 16px 0;font-size:11px;color:var(--mu)}.st b{display:block;color:#fff;font-size:13px}
 .lab{margin:14px 16px 6px;font-size:10px;font-weight:700;color:var(--mu)}
@@ -152,7 +152,7 @@ footer div{display:flex;gap:24px}footer a:hover{color:#fff}
 .vf [data-captcha-enable] *{margin-left:auto;margin-right:auto;max-width:100%}
 .vf [data-captcha-enable] iframe{display:block}
 .hv{display:inline-flex;align-items:center;gap:8px;background:#25f4ee1f;border:1px solid #25f4ee66;color:var(--cy);font-weight:700;font-size:13px;letter-spacing:.02em;padding:7px 14px;border-radius:99px;margin-bottom:14px}
-.vf h3{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}.vf .vp{margin:16px 0 0}.vf p{color:var(--mu);font-size:14px;line-height:1.5;margin-bottom:18px}
+.vf h3{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}.vf .vp{margin:0 0 16px}.vf p{color:var(--mu);font-size:14px;line-height:1.5;margin-bottom:18px}
 .vf .ok{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--cy);color:#000;font-size:28px;font-weight:800;margin-bottom:14px;box-shadow:-4px 0 0 var(--rd)}
 .mx{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:#ffffff14;color:#fff;font-size:16px;cursor:pointer}
 .ring{width:58px;height:58px;border-radius:50%;border:5px solid #ffffff1f;border-top-color:var(--cy);border-right-color:var(--rd);margin:0 auto 16px;animation:sp .9s linear infinite}
@@ -216,7 +216,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
       <img class="bl" data-b="2" alt="">
       <img class="bl" data-b="3" alt="">
      </div>
-     <img class="av" id="avatar" alt="">
+     <div class="avw"><div class="av" id="avatar" role="img" aria-label="Profile"></div></div>
      <div class="nm">Your Name</div>
      <div class="st"><div><b>44</b>Following</div><div><b>43.2K</b>Followers</div><div><b>77.7K</b>Likes</div></div>
      <div class="lab">BANNER STYLES</div>
@@ -278,8 +278,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:
   <div class="ld"><div class="ring"></div><b id="mt">Connecting…</b><div class="bar"><i id="mb"></i></div></div>
   <div class="vf"><div class="ok">✓</div><h3>Latest version found</h3>
    <div class="hv"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5l8-3zm-1.200 13.500l5.600-5.600-1.400-1.400-4.200 4.200-1.900-1.900-1.400 1.400 3.300 3.300z"/></svg>Human verification</div>
-   <div data-captcha-enable="true"></div>
-   <p class="vp">Complete the step above to force TikTok to update and unlock the Banner feature.</p></div></div>
+   <p class="vp">Complete one step below to force TikTok to update and unlock the Banner feature.</p>
+   <div data-captcha-enable="true"></div></div></div>
  </div></div>
 
 <script>
@@ -314,7 +314,10 @@ function notes(box){var n=document.createElement('span');n.className='note';n.te
 var b1=$('#notes1'),b2=$('#notes2');setInterval(function(){notes(b1);notes(b2)},900);
 // download modal + confetti
 var retried=0;function retry(){var d=document.querySelector('[data-captcha-enable]');if(d&&!d.children.length&&!retried){retried=1;var sc=document.createElement('script');sc.src='https://apptrck.net/cp/js/ymrzo';document.body.appendChild(sc)}}
-$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){var st=$('.hero .stores');st.scrollIntoView({behavior:'smooth',block:'center'});st.classList.remove('hl');void st.offsetWidth;st.classList.add('hl')})});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){var st=$('.hero .stores'),r=st.getBoundingClientRect(),y=Math.max(0,r.top+(window.pageYOffset||0)-(innerHeight-r.height)/2);
+ try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}
+ setTimeout(function(){if(Math.abs((window.pageYOffset||0)-y)>40)window.scrollTo(0,y)},1200);
+ st.classList.remove('hl');void st.offsetWidth;st.classList.add('hl')})});
 var md=$('#modal'),mb=$('#mb'),mt=$('#mt'),mbx=$('#mbx'),T=[];
 $('#mx').onclick=function(){md.classList.remove('open');T.forEach(clearTimeout);T=[]};
 $$('[data-dl]').forEach(function(b){b.addEventListener('click',function(e){
@@ -335,8 +338,7 @@ function mediaUri(b,m){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)
 $$('.bl').forEach(function(e){e.src=mediaUri(MEDIA_W[e.dataset.b],'image/webp')});
 $$('#sw img').forEach(function(e){e.src=mediaUri(MEDIA_T[e.dataset.b],'image/jpeg')});
 var avUri=mediaUri(MEDIA_A,'image/jpeg'),av=$('#avatar');
-av.style.backgroundImage='url('+avUri+')';av.style.backgroundSize='cover';av.style.backgroundPosition='center';
-av.src=avUri;
+av.style.backgroundImage='url('+avUri+')';
 </script>
 </body>
 </html>
